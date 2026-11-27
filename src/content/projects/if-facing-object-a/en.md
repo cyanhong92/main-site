@@ -15,7 +15,7 @@ VR · Unity · Head Tracking
 
 ![A visitor in VR](./01.jpg)
 
-![A virtual being on screen](./05.jpg)
+![Scene in VR](./cover.jpg)
 
 ![Scene in VR](./06.jpg)
 

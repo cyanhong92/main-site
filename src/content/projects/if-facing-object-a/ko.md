@@ -19,7 +19,7 @@ VR · Unity · Head Tracking
 
 ![VR을 체험하는 관객](./01.jpg)
 
-![화면 속 가상의 존재](./05.jpg)
+![VR 속 장면](./cover.jpg)
 
 ![VR 속 장면](./06.jpg)
 

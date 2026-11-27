@@ -13,7 +13,7 @@ cover: ./cover-motion.gif
 
 Claude · MCP · Unity
 
-<img src="/projects/open-circuit-busan/rilke-test.gif" alt="말로 지시해 공간을 짓는 과정 (릴케 「입구」 테스트)">
+![워크숍 현장](./cover.jpg)
 
 ![워크숍 현장](./01.jpg)
 

@@ -9,7 +9,7 @@ Starting from their own poems, the artists built spaces for them in the Unity ga
 
 Claude · MCP · Unity
 
-<img src="/projects/open-circuit-busan/rilke-test.gif" alt="Building a space by instruction (test with Rilke's 'Entrance')">
+![Workshop](./cover.jpg)
 
 ![Workshop](./01.jpg)
 

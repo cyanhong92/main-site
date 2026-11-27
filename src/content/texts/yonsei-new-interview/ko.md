@@ -5,7 +5,6 @@ category: interview
 source: 연세대학교 글로벌인재대학 뉴스레터
 cover: "./cover.jpeg"
 link: https://glc.yonsei.ac.kr/%ed%99%8d%ec%84%9c%ec%97%b0-%eb%ac%b8%ed%99%94%eb%af%b8%eb%94%94%ec%96%b4%ec%a0%84%ea%b3%b5-%ea%b5%90%ec%88%98-%ec%8b%a0%ea%b7%9c-%ec%9e%84%ec%9a%a9-%ea%b8%b0%eb%85%90-%ec%9d%b8%ed%84%b0%eb%b7%b0/
-draft: true
 ---
 
 “자기표현과 융합적 사고가 중요합니다”

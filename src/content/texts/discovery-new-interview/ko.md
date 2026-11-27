@@ -5,7 +5,6 @@ category: interview
 source: GLC Discovery Vol.19
 cover: "./discovery.png"
 link: https://ibook.yonsei.ac.kr/Viewer/2F1J8MYZ1TYP
-draft: true
 ---
 
 **1. 우선 교수님 소개 부탁드립니다.**

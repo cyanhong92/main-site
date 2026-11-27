@@ -6,7 +6,6 @@ author: 윤서우, 안다겸, 최윤서, 홍서연, 임하진
 source: CHI 2026
 cover: "./CHI-26-thumbnail.png"
 link: https://dl.acm.org/doi/full/10.1145/3772318.3791456
-draft: true
 ---
 
 **Abstract**

@@ -6,7 +6,6 @@ author: 김보람 감독
 source: 서울독립영화제 2024
 cover: "./siff-film-55524.jpg"
 link: https://siff.kr/films/%EC%96%B8%EB%8D%94%EB%9E%9C%EB%93%9C/
-draft: true
 ---
 
 PROGRAM NOTE

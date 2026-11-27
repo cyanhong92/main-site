@@ -5,5 +5,4 @@ category: interview
 source: LG아트센터 서울
 cover: "./lgartcenter.png"
 video: https://www.youtube.com/watch?v=XTZeyt-cGRM
-draft: true
 ---

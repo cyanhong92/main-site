@@ -1,0 +1,123 @@
+---
+// Texts 목록: 게재일 최신순으로 한 줄씩. 오른쪽에 태그(인터뷰·아티클·논문·영상)
+import ProjectModal from './ProjectModal.astro';
+import { getTexts } from '../lib/texts.js';
+import { tiltList } from '../lib/tilt.js';
+const { lang = 'ko' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+const texts = await getTexts(lang);
+const tilts = tiltList(texts.map((t) => t.slug)); // 제목 기울기 (Projects 썸네일과 같은 규칙)
+---
+<ul class="rows">
+  {texts.map((t, i) => (
+    <li>
+      <a href={`${prefix}/texts/${t.slug}`} class="row" style={`--tilt: ${tilts[i]}deg`}>
+        <span class="date">{t.date}</span>
+        <span class="what"><span class="token">{t.title}</span></span>
+        <span class="source">{t.publication}</span>
+        <span class="tags">{t.tags.map((tag) => <span class="tag">{tag}</span>)}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<!-- 모바일: 줄을 누르면 목록 위에 팝업 (Projects와 같은 팝업) -->
+<ProjectModal closeHref={`${prefix}/texts`} />
+
+<script>
+  import { setupProjectModal } from '../lib/project-modal.js';
+  setupProjectModal(document.querySelectorAll('.rows .row'));
+</script>
+
+<style>
+  /* 줄 모양은 CV와 같게 */
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 1100px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) 220px 140px;
+    gap: 16px;
+    padding: 22px 0; /* 줄을 넉넉하게: 기울인 제목이 위아래 선에 닿지 않게 */
+    border-top: 1px solid var(--c-line-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    align-items: baseline;
+  }
+
+  .rows li:first-child .row {
+    border-top: 0;
+    padding-top: 8px;
+  }
+
+  .date,
+  .source {
+    color: var(--c-muted);
+  }
+
+  .date {
+    font-size: 12px;
+  }
+
+  /* 실린 곳도 한 줄로 (길면 …) → 줄 높이가 늘 같음 */
+  .source {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .what {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  /* 제목: 흰 바탕 + 그림자 토큰. 한 줄로 고정(길면 …), 살짝 기울임 → 제목 길이와 상관없이 줄 높이가 늘 같음 */
+  .token {
+    display: inline-block;
+    max-width: calc(100% - 16px); /* 기울였을 때 모서리가 줄 밖으로 나가지 않게 여유 */
+    padding: 6px 12px;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15); /* 메인 콜라주 글 조각과 같은 그림자 */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+
+  .tag {
+    padding: 0 7px;
+    border: var(--stroke) solid var(--c-line);
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--c-muted);
+  }
+
+  /* 모바일: 날짜·태그 → 제목 → 실린 곳 */
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'date tags'
+        'what what'
+        'source source';
+      gap: 2px 8px;
+    }
+    .date { grid-area: date; }
+    .tags { grid-area: tags; }
+    .what { grid-area: what; margin: 6px 0; } /* 기울인 제목이 날짜·실린 곳에 닿지 않게 */
+    .source { grid-area: source; font-size: 13px; }
+  }
+</style>

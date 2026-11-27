@@ -1,0 +1,91 @@
+/* 상세 화면 공통 틀 (Projects 상세 · Texts 상세가 같이 씀)
+   웹: 왼쪽 2칸 너비에 내용, 오른쪽 1칸에 목록. '<' 버튼은 내용 왼쪽 바깥에 고정
+   모바일: 목록 위에 배경 + 팝업 (모양은 project-modal.css) */
+  /* 이 화면에서만 쓰는 값 */
+  .detail-layout {
+    --back-gutter: 22px;  /* '<' 버튼이 들어가는 사진 왼쪽 공간 */
+    --list-indent: 21px;  /* 오른쪽 목록: 세로선에서 카드까지 */
+    --cell-pad: 16px;     /* 오른쪽 목록: 카드 사이 위아래 여백 */
+  }
+
+  /* ---------- 웹 ---------- */
+  @media (min-width: 721px) {
+    /* 화면 높이에 딱 맞춤 → 페이지 전체 스크롤 없음. 왼쪽 내용과 오른쪽 목록이 각자 스크롤
+       (본문 위·아래 여백과 살짝 내린 만큼을 뺀 높이) */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      height: calc(100vh - var(--content-pt) - var(--content-pb) - var(--projects-nudge));
+      margin: 0 var(--projects-inset);
+      position: relative;
+      top: var(--projects-nudge); /* 첫 요소의 위쪽 margin은 Layout에서 0으로 지워져서 top 사용 */
+    }
+
+    .detail-layout .main {
+      height: 100%;
+      overflow-y: auto;
+      padding-right: var(--content-px);
+      padding-bottom: 20px; /* 설명이 길어져도 맨 아래 여백 */
+      /* '<' 버튼이 잘리지 않게 왼쪽 공간을 스크롤 영역에 포함 */
+      margin-left: calc(-1 * var(--back-gutter));
+      padding-left: var(--back-gutter);
+    }
+
+    /* 사진 왼쪽 바깥, 사진 윗선에 맞춤. 스크롤해도 위에 고정 (sticky)
+       아래 margin을 높이만큼 빼서 아래 내용을 밀어내지 않음 */
+    .detail-layout .back {
+      position: sticky;
+      top: 1px;
+      z-index: 1;
+      display: block;
+      width: 10px;
+      height: 16px;
+      margin: 0 0 -16px calc(-1 * var(--back-gutter));
+      color: var(--c-text);
+    }
+
+    /* 오른쪽 목록. 왼쪽 세로선은 그리드 선과 같은 색 */
+    .detail-layout .side {
+      height: 100%;
+      overflow-y: auto;
+      border-left: 1px solid var(--c-line);
+    }
+
+    .detail-layout .cell {
+      margin-left: var(--list-indent); /* 가로선이 세로선에 붙지 않게 */
+    }
+
+    /* 스크롤은 되지만 스크롤바는 숨김 */
+    .detail-layout .main,
+    .detail-layout .side {
+      scrollbar-width: none;
+    }
+
+    .detail-layout .main::-webkit-scrollbar,
+    .detail-layout .side::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .detail-layout .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .detail-layout .cell {
+    padding-bottom: var(--cell-pad);
+  }
+
+  .detail-layout .cell + .cell {
+    padding-top: var(--cell-pad);
+    border-top: 1px solid var(--c-line);
+  }
+
+  /* ---------- 모바일 ----------
+     팝업 모양은 src/styles/project-modal.css. 뒤에는 목록이 1장씩 깔림 */
+  @media (max-width: 720px) {
+    .detail-layout .back {
+      display: none;
+    }
+  }

@@ -1,0 +1,68 @@
+---
+// Texts 상세. 틀은 Projects 상세와 같음 (src/styles/detail-layout.css)
+// 웹: 왼쪽에 글, 오른쪽에 다른 글 목록. 모바일: 목록 위 팝업
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { getTexts, embedUrl } from '../lib/texts.js';
+import '../styles/project-article.css';
+import '../styles/project-modal.css';
+import '../styles/detail-layout.css';
+const { t, lang = 'ko' } = Astro.props;
+const texts = await getTexts(lang);
+const prefix = lang === 'en' ? '/en' : '';
+const listHref = `${prefix}/texts`;
+const { Content } = await render(t.entry);
+const embed = embedUrl(t.video);
+---
+<div class="detail-layout">
+  <div class="main pm-overlay">
+    <a href={listHref} class="pm-backdrop" aria-label="Close"></a>
+    <a href={listHref} class="pm-close" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 2 L12 12 M12 2 L2 12" /></svg></a>
+    <a href={listHref} class="back" aria-label="Back"><svg viewBox="0 0 10 16" width="10" height="16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M8.5 1 L1.5 8 L8.5 15" /></svg></a>
+    <article class="pm-panel project-article text-article">
+      {embed ? (
+        <div class="video"><iframe src={embed} title={t.title} allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      ) : t.cover && (
+        <div class="hero"><Image src={t.cover} alt={t.title} width={1600} /></div>
+      )}
+      <h1 class="title">{t.title}</h1>
+      <p class="year">{t.meta}</p>
+      <p class="tags">{t.tags.map((tag) => <span class="tag">{tag}</span>)}</p>
+      <div class="body">
+        <Content />
+        {(t.link || (t.video && !embed)) && (
+          <p class="original"><a href={t.link ?? t.video} target="_blank" rel="noopener">{lang === 'en' ? 'Read the original ↗' : '원문 보기 ↗'}</a></p>
+        )}
+      </div>
+    </article>
+  </div>
+
+  <aside class="side">
+    <ul class="list">
+      {texts.map((item) => (
+        <li class="cell">
+          <a href={`${prefix}/texts/${item.slug}`} class:list={['text-item', { active: item.slug === t.slug }]}>
+            <span class="item-date">{item.date}</span>
+            <span class="item-title"><span>{item.title}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+</div>
+
+<script>
+  import { isMobile } from '../lib/breakpoints.js';
+
+  // 웹: 오른쪽 목록에서 지금 글이 가운데 보이도록 스크롤
+  const active = document.querySelector('.side .active');
+  const side = document.querySelector('.side');
+  if (active && side && !isMobile()) {
+    side.scrollTop = active.parentElement.offsetTop - side.clientHeight / 2 + active.clientHeight / 2;
+  }
+
+  // Esc로 목록으로
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') location.href = document.querySelector('.back').getAttribute('href');
+  });
+</script>

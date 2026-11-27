@@ -1,0 +1,16 @@
+---
+// 글마다 /texts/<slug> 페이지를 하나씩 만듦
+import Layout from '../../layouts/Layout.astro';
+import TextDetail from '../../components/TextDetail.astro';
+import { getTexts } from '../../lib/texts.js';
+
+export async function getStaticPaths() {
+  const texts = await getTexts('ko');
+  return texts.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+
+const { t } = Astro.props;
+---
+<Layout title={t.title} lang="ko">
+  <TextDetail t={t} lang="ko" />
+</Layout>

@@ -3,27 +3,13 @@
 import ProjectCard from './ProjectCard.astro';
 import ProjectModal from './ProjectModal.astro';
 import { getProjects } from '../lib/projects.js';
+import { tiltList } from '../lib/tilt.js';
 const { lang = 'ko' } = Astro.props;
 const projects = await getProjects(lang);
 const listHref = `${lang === 'en' ? '/en' : ''}/projects`;
 
-// 썸네일 기울기: 폴더 이름(slug)으로 -3°~3° 사이 값을 계산 → 작품마다 늘 같은 각도
-// 새 작품도 자동으로 각도가 정해지고, 따로 적을 것은 없음
-function tilt(slug) {
-  let h = 0;
-  for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return ((h % 61) / 10 - 3).toFixed(1);
-}
-
-// 목록 순서대로 보면서 같은 방향이 3개 연속이 되면 그 작품의 방향만 뒤집음 (각도 크기는 그대로)
-// → 작품을 새로 넣으면 그 뒤 작품 몇 개의 방향이 바뀔 수 있음
-const tilts = [];
-for (const p of projects) {
-  let t = Number(tilt(p.slug));
-  const [a, b] = tilts.slice(-2);
-  if (a !== undefined && Math.sign(a) === Math.sign(b) && Math.sign(b) === Math.sign(t)) t = -t;
-  tilts.push(t);
-}
+// 썸네일 기울기 (규칙은 src/lib/tilt.js)
+const tilts = tiltList(projects.map((p) => p.slug));
 
 // 기울인 썸네일이 칸 밖으로 나가 잘리지 않도록 살짝 줄이는 비율 (기울기가 클수록 조금 더 작게)
 // 16:9 사진을 각도 a만큼 돌렸을 때 가로 폭이 원래 폭 안에 들어가는 비율
@@ -94,7 +80,7 @@ function fit(deg) {
     border-bottom: 1px solid var(--c-line);
   }
 
-  /* 썸네일 기울기 (값은 위의 tilt()가 작품마다 정함) */
+  /* 썸네일 기울기 (값은 src/lib/tilt.js 규칙으로 작품마다 정해짐) */
   .grid :global(.thumb) {
     transform: rotate(var(--tilt, 0deg)) scale(var(--fit, 1));
   }

@@ -4,7 +4,7 @@ quote: "말로 지어 올린 시의 공간"
 year: 2026
 category: teaching
 order: 1
-cover: ./cover.jpg
+cover: ./cover-motion.gif
 ---
 
 부산문화재단과 KAIST가 함께한 지역작가 프로그램 오픈서킷 부산의 워크숍. 순수미술과 음악과 문학을 하는 작가들과 '시의 공간화'를 주제로 작업했다.

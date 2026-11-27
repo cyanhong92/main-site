@@ -3,8 +3,7 @@ title: "배커: 배우는 커뮤니티"
 year: 2025
 category: teaching
 order: 3
-cover: ./cover.jpg
-coverMotion: ./cover-motion.gif
+cover: ./cover-motion.gif
 ---
 
 리지드바디와 아트코리아랩이 함께한 워크숍 시리즈 '배커: 배우는 커뮤니티'의 #3, #4, #5 회차에 퍼실리테이터이자 테크 어드바이저로 참여했다.

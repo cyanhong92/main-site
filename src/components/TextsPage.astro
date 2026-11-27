@@ -13,7 +13,7 @@ const tilts = tiltList(texts.map((t) => t.slug)); // 제목 기울기 (Projects 
     <li>
       <a href={`${prefix}/texts/${t.slug}`} class="row" style={`--tilt: ${tilts[i]}deg`}>
         <span class="date">{t.date}</span>
-        <span class="what"><span class="token">{t.title}</span></span>
+        <span class="what"><span class="token"><span class="token-text">{t.title}</span></span></span>
         <span class="source">{t.publication}</span>
         <span class="tags">{t.tags.map((tag) => <span class="tag">{tag}</span>)}</span>
       </a>
@@ -54,6 +54,16 @@ const tilts = tiltList(texts.map((t) => t.slug)); // 제목 기울기 (Projects 
     padding-top: 8px;
   }
 
+  /* 웹: 줄 높이를 넉넉하게 고정. 제목·실린 곳이 두 줄이어도 모든 줄 높이가 같음 */
+  @media (min-width: 721px) {
+    .row,
+    .rows li:first-child .row {
+      height: 128px;
+      padding: 0;
+      align-items: center;
+    }
+  }
+
   .date,
   .source {
     color: var(--c-muted);
@@ -63,11 +73,12 @@ const tilts = tiltList(texts.map((t) => t.slug)); // 제목 기울기 (Projects 
     font-size: 12px;
   }
 
-  /* 실린 곳도 한 줄로 (길면 …) → 줄 높이가 늘 같음 */
+  /* 실린 곳: 두 줄까지 (넘으면 …) */
   .source {
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .what {
@@ -75,18 +86,22 @@ const tilts = tiltList(texts.map((t) => t.slug)); // 제목 기울기 (Projects 
     line-height: 1.4;
   }
 
-  /* 제목: 흰 바탕 + 그림자 토큰. 한 줄로 고정(길면 …), 살짝 기울임 → 제목 길이와 상관없이 줄 높이가 늘 같음 */
+  /* 제목: 흰 바탕 + 그림자 토큰, 살짝 기울임 */
   .token {
     display: inline-block;
     max-width: calc(100% - 16px); /* 기울였을 때 모서리가 줄 밖으로 나가지 않게 여유 */
     padding: 6px 12px;
     background: #fff;
     box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15); /* 메인 콜라주 글 조각과 같은 그림자 */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    vertical-align: middle;
     transform: rotate(var(--tilt, 0deg));
+  }
+
+  /* 제목 글자: 두 줄까지 (넘으면 …). 여백은 바깥 .token에 둬야 세 번째 줄이 비치지 않음 */
+  .token-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
 
   .tags {

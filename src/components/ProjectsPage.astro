@@ -61,15 +61,15 @@ function fit(deg) {
   .wrap {
     overflow: hidden;
     margin: 0 var(--projects-inset);
-    /* + 8px: 첫 줄 썸네일의 기울어진 위쪽 모서리가 잘리지 않게 */
-    padding-top: calc(var(--projects-nudge) + 8px);
+    /* 첫 줄 썸네일의 기울어진 위쪽 모서리가 잘리지 않게 (썸네일이 클수록 여유도 크게) */
+    padding-top: calc(var(--projects-nudge) + max(8px, 1vw));
   }
 
   .grid {
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2단 */
     /* 위·왼쪽은 여백만큼, 오른쪽·아래는 여백 + 선 1px만큼 밖으로 */
     margin: calc(-1 * var(--cell-pad)) calc(-1 * var(--cell-pad) - 1px) calc(-1 * var(--cell-pad) - 1px) calc(-1 * var(--cell-pad));
   }
@@ -88,20 +88,6 @@ function fit(deg) {
   /* 마지막 카드 오른쪽은 늘 바깥이거나 빈 칸이라 선을 지움 */
   .cell:last-child {
     border-right-color: transparent;
-  }
-
-  /* 아주 넓은 화면: 4열 */
-  @media (min-width: 1600px) {
-    .grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  /* 좁은 노트북·태블릿: 2열 */
-  @media (max-width: 1000px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   /* 모바일: 1장씩, 추가 여백 없음. 팝업 모양은 src/styles/project-modal.css */
